@@ -1,0 +1,30 @@
+# Hand Gesture Slide Controller
+
+Controls slides with hand gestures through a webcam, using MediaPipe's
+Hand Landmarker and OpenCV.
+
+## Gestures
+
+| Gesture | Action |
+|---|---|
+| Index finger up | Next slide |
+| Index and middle fingers up | Previous slide |
+| Fist | Reset before the next gesture |
+
+## Run it
+```bash
+python -m venv venv
+venv\Scripts\activate
+pip install mediapipe opencv-python pyautogui
+python gesture_control.py
+```
+The hand model downloads on the first run. Click your slideshow to make
+it active. To quit, click the camera window and press q.
+
+## Problems I faced
+- A NumPy and TensorFlow version clash, fixed with a virtual environment.
+- An open hand counted as 4 because the thumb was not checked.
+
+## Limitations
+- Keep the hand upright and facing the camera.
+- Poor lighting can affect detection.
