@@ -1,0 +1,24 @@
+# Document Scanner
+
+Turns a tilted photo of a page into a flat, black-and-white scan using OpenCV.
+
+## How it works
+1. Convert to grayscale and blur to reduce noise.
+2. Find edges with Canny.
+3. Pick the largest four-cornered contour as the page.
+4. Straighten it with a perspective transform.
+5. Apply adaptive thresholding for a scanned look.
+
+## Run it
+Open the notebook in Google Colab, run the cell and upload a photo.
+
+## Test
+Worked on a computer-generated sample of a tilted page on a dark background.
+
+## Limitations
+- All four corners must be visible.
+- The page should stand out clearly from the background.
+- The page must cover at least 20% of the photo.
+
+## Tools
+Python, OpenCV, NumPy, Matplotlib
